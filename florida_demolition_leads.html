@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Florida Demolition & Redevelopment Leads — 55 Projects</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3350;
+      --accent: #f97316;
+      --accent2: #3b82f6;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --demo: #ef4444;
+      --active: #22c55e;
+      --pending: #f59e0b;
+      --approved: #a855f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    header h1 span {
+      color: var(--accent);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .search-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.875rem;
+      padding: 8px 14px;
+      outline: none;
+      width: 220px;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .search-box::placeholder { color: var(--muted); }
+
+    .controls {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 32px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+
+    .filter-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 20px;
+      padding: 28px 32px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #3e4470;
+    }
+
+    .card-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .city-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-title-block { flex: 1; min-width: 0; }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .card-address {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 14px 18px;
+      flex: 1;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: #c0cad8;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .meta-item strong { color: var(--text); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-demo    { background: rgba(239,68,68,0.12); color: var(--demo); border-color: rgba(239,68,68,0.3); }
+    .tag-active  { background: rgba(34,197,94,0.12); color: var(--active); border-color: rgba(34,197,94,0.3); }
+    .tag-pending { background: rgba(245,158,11,0.12); color: var(--pending); border-color: rgba(245,158,11,0.3); }
+    .tag-approved{ background: rgba(168,85,247,0.12); color: var(--approved); border-color: rgba(168,85,247,0.3); }
+    .tag-mixed   { background: rgba(59,130,246,0.12); color: var(--accent2); border-color: rgba(59,130,246,0.3); }
+    .tag-resi    { background: rgba(249,115,22,0.12); color: var(--accent); border-color: rgba(249,115,22,0.3); }
+    .tag-hotel   { background: rgba(16,185,129,0.12); color: #10b981; border-color: rgba(16,185,129,0.3); }
+    .tag-industrial { background: rgba(99,102,241,0.12); color: #818cf8; border-color: rgba(99,102,241,0.3); }
+    .tag-mall    { background: rgba(236,72,153,0.12); color: #ec4899; border-color: rgba(236,72,153,0.3); }
+    .tag-office  { background: rgba(20,184,166,0.12); color: #14b8a6; border-color: rgba(20,184,166,0.3); }
+    .tag-retail  { background: rgba(234,179,8,0.12); color: #eab308; border-color: rgba(234,179,8,0.3); }
+
+    .card-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .source-link {
+      font-size: 0.78rem;
+      color: var(--accent2);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+    }
+    .source-link:hover { color: #93c5fd; }
+
+    .date-chip {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--surface2);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      gap: 0;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 14px 20px 11px;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+
+    .tab-pill {
+      background: var(--surface2);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      color: var(--muted);
+    }
+    .tab-btn.active .tab-pill { background: var(--accent); color: #fff; }
+
+    .reviewed-card {
+      opacity: 0.55;
+    }
+
+    .card-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: var(--muted);
+      user-select: none;
+      transition: color 0.15s;
+    }
+    .check-label:hover { color: var(--text); }
+
+    .check-label input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface2);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+      position: relative;
+    }
+    .check-label input[type="checkbox"]:checked {
+      background: var(--active);
+      border-color: var(--active);
+    }
+    .check-label input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 0px;
+      width: 5px;
+      height: 9px;
+      border: 2px solid #fff;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+    }
+    .check-label.is-reviewed { color: var(--active); font-weight: 600; }
+
+    .reviewed-banner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      background: rgba(34,197,94,0.08);
+      border-top: 1px solid rgba(34,197,94,0.2);
+      font-size: 0.75rem;
+      color: var(--active);
+      font-weight: 600;
+    }
+
+    .empty-reviewed {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--muted);
+    }
+    .empty-reviewed .empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .empty-reviewed p { font-size: 0.9rem; margin-top: 6px; }
+
+    .icon-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #22263a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 11px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      transition: transform 0.3s cubic-bezier(.175,.885,.32,1.275), opacity 0.3s;
+      opacity: 0;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; align-items: flex-start; padding: 14px 16px; }
+      .controls { padding: 10px 16px; }
+      .tabs { padding: 0 16px; }
+      .grid { padding: 16px; gap: 14px; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Florida <span>Demolition</span> & Redevelopment Leads</h1>
+  <div class="header-right">
+    <span class="badge-count" id="countBadge">53 Projects</span>
+    <input class="search-box" id="searchInput" type="text" placeholder="Search projects, cities, developers…" />
+    <button class="icon-btn" id="exportBtn" title="Backup reviewed list">⬆ Export</button>
+    <button class="icon-btn" id="importBtn" title="Restore reviewed list">⬇ Import</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" />
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="active">
+    Active Leads <span class="tab-pill" id="activeTabCount">55</span>
+  </button>
+  <button class="tab-btn" data-tab="reviewed">
+    Reviewed <span class="tab-pill" id="reviewedTabCount">0</span>
+  </button>
+</div>
+
+<div class="controls" id="filterControls">
+  <span class="filter-label">Region</span>
+  <button class="filter-btn active" data-filter="region" data-value="all">All</button>
+  <button class="filter-btn" data-filter="region" data-value="Miami-Dade">Miami-Dade</button>
+  <button class="filter-btn" data-filter="region" data-value="Broward">Broward</button>
+  <button class="filter-btn" data-filter="region" data-value="Palm Beach">Palm Beach</button>
+  <button class="filter-btn" data-filter="region" data-value="Sarasota">Sarasota</button>
+  <button class="filter-btn" data-filter="region" data-value="Tampa Bay">Tampa Bay</button>
+  <button class="filter-btn" data-filter="region" data-value="Jacksonville">Jacksonville</button>
+  <button class="filter-btn" data-filter="region" data-value="Orlando">Orlando</button>
+  <button class="filter-btn" data-filter="region" data-value="Space Coast">Space Coast</button>
+  <button class="filter-btn" data-filter="region" data-value="Daytona">Daytona</button>
+  <div class="divider"></div>
+  <span class="filter-label">Status</span>
+  <button class="filter-btn" data-filter="status" data-value="Demolition">Demolition</button>
+  <button class="filter-btn" data-filter="status" data-value="Approved">Approved</button>
+  <button class="filter-btn" data-filter="status" data-value="Proposed">Proposed</button>
+  <button class="filter-btn" data-filter="status" data-value="Under Construction">Under Construction</button>
+  <div class="divider"></div>
+  <span class="filter-label">Type</span>
+  <button class="filter-btn" data-filter="use" data-value="Mall">Mall</button>
+  <button class="filter-btn" data-filter="use" data-value="Industrial">Industrial</button>
+  <button class="filter-btn" data-filter="use" data-value="Hotel">Hotel</button>
+  <button class="filter-btn" data-filter="use" data-value="Office">Office</button>
+  <button class="filter-btn" data-filter="use" data-value="Retail">Retail</button>
+</div>
+
+<div class="grid" id="projectGrid"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const projects = [
+  {
+    title: "1250 West Avenue",
+    address: "1250 West Ave, Miami Beach, FL",
+    city: "Miami Beach",
+    region: "Miami-Dade",
+    icon: "🏙️",
+    desc: "1960s-era condo building acquired by Terra with majority unit ownership (95% of 238 units). Developer secured $98M financing and construction permits for a 330-foot luxury tower with ~100 residential units. Building dissolution enables full demolition.",
+    developer: "Terra / Northwind Group",
+    investment: "$98M financing",
+    date: "Sep 2025",
+    status: "Demolition",
+    use: ["Residential"],
+    source: "South Florida Agent Magazine",
+    url: "https://southfloridaagentmagazine.com/2025/09/04/1250-west-avenue-demolition/"
+  },
+  {
+    title: "Haddon Hall Hotel",
+    address: "1500 Collins Ave, Miami Beach, FL",
+    city: "Miami Beach",
+    region: "Miami-Dade",
+    icon: "🏨",
+    desc: "Historic hotel property purchased for $20M in June 2024. City officials greenlighted redevelopment as a 7-story, 262-room boutique hotel. Existing structure likely to be significantly altered or replaced.",
+    developer: "Keyah",
+    investment: "$20M purchase",
+    date: "Feb 2025",
+    status: "Approved",
+    use: ["Hotel"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/02/miami-beach-city-officials-greenlight-hotel-redevelopment-at-1500-collins-avenue-miami-beach-fl.html"
+  },
+  {
+    title: "Former Orlando Sentinel Site",
+    address: "633 N Orange Ave, Orlando, FL",
+    city: "Orlando",
+    region: "Orlando",
+    icon: "🏗️",
+    desc: "$2 billion mixed-use redevelopment by Midtown Development and Heatherwick Studio. Building demolition planned for 2026. Project includes 924 residential units, 60,000 sq ft office, and 120,000+ sq ft retail.",
+    developer: "Midtown Development / Heatherwick Studio",
+    investment: "$2B",
+    date: "Dec 2025",
+    status: "Demolition",
+    use: ["Mixed-Use", "Residential"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/12/2-billion-redevelopment-announced-for-former-orlando-sentinel-site-at-633-north-orange-avenue-led-by-midtown-development-and-heatherwick-studio.html"
+  },
+  {
+    title: "14 ROC Site — 32-Story Tower",
+    address: "Arts & Entertainment District, Miami, FL",
+    city: "Miami",
+    region: "Miami-Dade",
+    icon: "🏢",
+    desc: "Demolition permit issued for existing structures in Miami's Arts & Entertainment District. Construction permit in progress for 32-story mixed-use tower on this cleared site.",
+    developer: "Undisclosed",
+    investment: "TBD",
+    date: "Jul 2025",
+    status: "Demolition",
+    use: ["Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/07/demolition-permit-issued-for-14-roc-site-in-miamis-arts-entertainment-district-construction-permit-in-progress-for-32-story-tower.html"
+  },
+  {
+    title: "Wynwood Norte — 41-Story Tower",
+    address: "330 NW 37th St, Miami, FL",
+    city: "Miami",
+    region: "Miami-Dade",
+    icon: "🏙️",
+    desc: "41-story mixed-use tower proposed under Live Local Act in Wynwood Norte. Includes approximately 234 residential units. Existing low-rise warehouse buildings on site would require demolition.",
+    developer: "Undisclosed",
+    investment: "TBD",
+    date: "Apr 2025",
+    status: "Proposed",
+    use: ["Residential", "Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/04/41-story-wynwood-tower-proposed-for-330-nw-37th-st-miami-fl-33127.html"
+  },
+  {
+    title: "Moishe Mana Wynwood Site",
+    address: "2200–2230 NW 2nd Ave, Miami, FL",
+    city: "Miami",
+    region: "Miami-Dade",
+    icon: "🏗️",
+    desc: "Developer Moishe Mana paid $25.5M for a Wynwood development site. Existing commercial buildings on the parcel expected to be cleared for future large-scale mixed-use redevelopment.",
+    developer: "Moishe Mana",
+    investment: "$25.5M purchase",
+    date: "Sep 2025",
+    status: "Proposed",
+    use: ["Mixed-Use"],
+    source: "The Real Deal Miami",
+    url: "https://therealdeal.com/miami/2025/09/29/moishe-mana-pays-26m-for-wynwood-development-site/"
+  },
+  {
+    title: "Former Miami Herald HQ",
+    address: "3511 NW 91st Ave, Doral, FL",
+    city: "Doral",
+    region: "Miami-Dade",
+    icon: "🏭",
+    desc: "9-acre former Miami Herald headquarters purchased by Panattoni for $29.9M, then acquired by Ares Management for $25.9M. Existing office building to be demolished and replaced with two industrial buildings totaling 153,654 sq ft.",
+    developer: "Panattoni / Ares Management",
+    investment: "$29.9M purchase",
+    date: "Aug 2024",
+    status: "Demolition",
+    use: ["Industrial"],
+    source: "Miami Airport Warehouses",
+    url: "https://miamiairportwarehouses.com/private-equity-giant-buys-ex-miami-herald-headquarters-for-26-million/"
+  },
+  {
+    title: "Centralis Residences",
+    address: "1110 NW 1st St, Miami, FL",
+    city: "Miami",
+    region: "Miami-Dade",
+    icon: "🏢",
+    desc: "Existing building at this address set for major residential redevelopment. Plans filed for new multifamily project on this downtown-adjacent site.",
+    developer: "Undisclosed",
+    investment: "TBD",
+    date: "Nov 2025",
+    status: "Proposed",
+    use: ["Residential"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/11/centralis-residences-miami-set-for-redevelopment-at-1110-nw-1st-st-miami-fl.html"
+  },
+  {
+    title: "The Quay at SE 17th Street",
+    address: "1515 SE 17th St, Fort Lauderdale, FL",
+    city: "Fort Lauderdale",
+    region: "Broward",
+    icon: "⚓",
+    desc: "7-acre waterfront site purchased for $48.5M. City approved a 33-story mixed-use development with 521 residential units, 217 of which are designated workforce housing. Existing marina-area structures will be cleared.",
+    developer: "Related Group / BH Group / Pebb Enterprises",
+    investment: "$48.5M purchase",
+    date: "Oct 2025",
+    status: "Approved",
+    use: ["Residential", "Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/10/developers-secure-approval-for-the-quay-at-1515-se-17th-street-fort-lauderdale-florida.html"
+  },
+  {
+    title: "FAT Village — Flagler Village",
+    address: "Flagler Village, Fort Lauderdale, FL",
+    city: "Fort Lauderdale",
+    region: "Broward",
+    icon: "🏗️",
+    desc: "$500M mixed-use redevelopment on 5.6 acres. Phase I delivers 600 multifamily units, 73,000 sq ft food & beverage, and 176,000 sq ft office. T3 FAT Village (6-story mass timber) topped out 2025.",
+    developer: "Urban Street Development / Hines",
+    investment: "$500M",
+    date: "2025",
+    status: "Under Construction",
+    use: ["Mixed-Use", "Residential"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/10/construction-progresses-on-500-million-fat-village-in-fort-lauderdales-flagler-village.html"
+  },
+  {
+    title: "Pier Sixty-Six Residences",
+    address: "Fort Lauderdale Waterfront, FL",
+    city: "Fort Lauderdale",
+    region: "Broward",
+    icon: "🌊",
+    desc: "32-acre luxury redevelopment of an iconic waterfront property. Azul building (11-story) completed in late 2024 with curved terraces and plunge pools. Major existing marina structures demolished for this high-end project.",
+    developer: "Tavistock Development Company",
+    investment: "TBD",
+    date: "Dec 2024",
+    status: "Under Construction",
+    use: ["Residential", "Hotel"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2024/12/pier-sixty-six-residences-unveils-first-look-at-completed-azul-building-in-fort-lauderdale.html"
+  },
+  {
+    title: "Former Office Depot HQ — The Eclipse",
+    address: "N Military Trail, Boca Raton, FL",
+    city: "Boca Raton",
+    region: "Palm Beach",
+    icon: "🏢",
+    desc: "Building sold for $104M in 2023. Partial demolition of 245,983 sq ft office space (one-third of total structure). Redevelopment to include 500 apartments, gym, and retail space. Residential completion estimated 2027.",
+    developer: "Undisclosed",
+    investment: "$104M purchase",
+    date: "Jan 2025",
+    status: "Approved",
+    use: ["Residential", "Mixed-Use"],
+    source: "Boca Daily News",
+    url: "https://bocadailynews.com/2025/01/portion-of-office-depot-hq-building-to-be-demolished-500-apartments-and-retail-eyed-in-boca-raton/"
+  },
+  {
+    title: "Modera Boca — 306-Unit High-Rise",
+    address: "400 S Dixie Hwy, Boca Raton, FL",
+    city: "Boca Raton",
+    region: "Palm Beach",
+    icon: "🏗️",
+    desc: "Multi-story office building demolished February 2026 for a 12-story high-rise with 306 apartments. First major development along the Dixie Highway corridor. Planning board approved June 2025.",
+    developer: "Undisclosed",
+    investment: "TBD",
+    date: "Feb 2026",
+    status: "Demolition",
+    use: ["Residential"],
+    source: "Boca Daily News",
+    url: "https://bocadailynews.com/2026/02/demolition-begins-along-dixie-highway-for-306-unit-modera-boca-complex/"
+  },
+  {
+    title: "Mutual of America Property",
+    address: "Boca Raton, FL",
+    city: "Boca Raton",
+    region: "Palm Beach",
+    icon: "🏢",
+    desc: "Tenant occupying building until March/April 2026. Full demolition planned for July 2026 for a 287-unit apartment complex with 63,624 sq ft of commercial space. Project by Butters Construction.",
+    developer: "Butters Construction",
+    investment: "TBD",
+    date: "2026",
+    status: "Approved",
+    use: ["Residential", "Mixed-Use"],
+    source: "Boca Daily News",
+    url: "https://bocadailynews.com/2025/01/portion-of-office-depot-hq-building-to-be-demolished-500-apartments-and-retail-eyed-in-boca-raton/"
+  },
+  {
+    title: "West Palm Beach — Olara, Alba & C Hotel",
+    address: "Downtown West Palm Beach, FL",
+    city: "West Palm Beach",
+    region: "Palm Beach",
+    icon: "🏙️",
+    desc: "Wave of major downtown towers: Olara (26-story waterfront condos, $380M financing), Alba Palm Beach (22-story, 55 residences), and C Hotel & Residences (27-story, 110 suites + 146 residences). Multiple existing structures to be cleared.",
+    developer: "Savanna Fund / BGI / Terra Group / Sympatico",
+    investment: "$380M+ (Olara alone)",
+    date: "Oct 2025",
+    status: "Approved",
+    use: ["Residential", "Hotel", "Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/10/wave-of-new-residential-development-takes-shape-across-west-palm-beach.html"
+  },
+  {
+    title: "Former Hyatt Regency Sarasota",
+    address: "1000 Blvd of the Arts, Sarasota, FL",
+    city: "Sarasota",
+    region: "Sarasota",
+    icon: "🏨",
+    desc: "50-year-old Hyatt Regency hotel closed May 2025, demolition completed by December 2025. Redeveloped as '1000 Boulevard of the Arts': Hyatt Centric hotel (174 rooms) + 117-unit luxury condos in two interconnected 20-story towers by Kolter Urban.",
+    developer: "Kolter Urban",
+    investment: "TBD",
+    date: "Jan 2025",
+    status: "Demolition",
+    use: ["Hotel", "Residential"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/01/the-hyatt-regency-sarasota-to-be-demolished-mid-2025-at-1000-boulevard-of-the-arts-sarasota-fl.html"
+  },
+  {
+    title: "518 3rd Ave S — Redevelopment",
+    address: "518 3rd Ave S, St. Petersburg, FL",
+    city: "St. Petersburg",
+    region: "Tampa Bay",
+    icon: "🏢",
+    desc: "54-year-old apartment building approved for redevelopment. Existing structure will be removed for new higher-density project in the rapidly growing downtown St. Pete corridor.",
+    developer: "Undisclosed",
+    investment: "TBD",
+    date: "Mar 2025",
+    status: "Approved",
+    use: ["Residential"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/03/54-year-old-apartment-building-to-undergo-redevelopment-at-518-3rd-ave-s-st-petersburg-fl-33701.html"
+  },
+  {
+    title: "300 Central Ave — Coronet Hotel",
+    address: "300 Central Ave, St. Petersburg, FL",
+    city: "St. Petersburg",
+    region: "Tampa Bay",
+    icon: "🏨",
+    desc: "Damaged 1920s historic building may be replaced with a 16-story Coronet Hotel. Plans under city review — a rare case where historic preservation concerns are outweighed by structural damage, making demolition the likely path forward.",
+    developer: "Undisclosed",
+    investment: "TBD",
+    date: "May 2025",
+    status: "Proposed",
+    use: ["Hotel"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/05/16-story-coronet-hotel-could-replace-damaged-1920s-building-at-300-central-avenue-saint-petersburg-fl.html"
+  },
+  {
+    title: "296 Mirror Lake Drive",
+    address: "296 Mirror Lake Dr, St. Petersburg, FL",
+    city: "St. Petersburg",
+    region: "Tampa Bay",
+    icon: "🏗️",
+    desc: "Updated redevelopment plans for a 101-year-old building on Mirror Lake. New design submitted to city. Demolition of the existing century-old structure is the expected first step.",
+    developer: "Undisclosed",
+    investment: "TBD",
+    date: "Nov 2025",
+    status: "Proposed",
+    use: ["Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/11/plans-updated-for-redevelopment-of-101-year-old-building-at-296-mirror-lake-drive-st-petersburg-florida.html"
+  },
+  {
+    title: "Historic Gas Plant District",
+    address: "86-Acre Site, St. Petersburg, FL",
+    city: "St. Petersburg",
+    region: "Tampa Bay",
+    icon: "🏟️",
+    desc: "Massive 86-acre redevelopment site. Blake Investment Partners offered $260M; ARK/Ellison/Horus submitted $6.8B proposal. Skanska USA selected as owner's representative for what may be a $6.5B+ project. All existing structures to be cleared.",
+    developer: "Blake / ARK / Ellison / Horus (competing)",
+    investment: "Up to $6.8B",
+    date: "2025",
+    status: "Proposed",
+    use: ["Mixed-Use", "Residential"],
+    source: "Business Observer FL",
+    url: "https://www.businessobserverfl.com/"
+  },
+  {
+    title: "The Inn at Boynton Beach",
+    address: "Boynton Beach, FL",
+    city: "Boynton Beach",
+    region: "Palm Beach",
+    icon: "🏨",
+    desc: "2.11-acre property acquired by Boynton Beach CRA on October 1, 2025. Existing inn building to be demolished as part of downtown Boynton Beach revitalization efforts. Future use TBD.",
+    developer: "Boynton Beach CRA",
+    investment: "TBD",
+    date: "Oct 2025",
+    status: "Demolition",
+    use: ["Mixed-Use"],
+    source: "Boynton Beach Insider",
+    url: "https://boyntonbeachinsider.com/2025/10/31/redevelopment-in-progress-the-inn-at-boynton-beach-slated-to-be-demolished/"
+  },
+  {
+    title: "Beachcomber Hotel",
+    address: "6200 Gulf Blvd, St. Petersburg, FL",
+    city: "St. Pete Beach",
+    region: "Tampa Bay",
+    icon: "🌊",
+    desc: "Long-standing Beachcomber Hotel on St. Pete Beach purchased for $31.5M by OTO Development (South Carolina-based). Hotel properties acquired at this price point in prime beach locations typically signal major redevelopment.",
+    developer: "OTO Development",
+    investment: "$31.5M purchase",
+    date: "2025",
+    status: "Proposed",
+    use: ["Hotel"],
+    source: "St Pete Rising",
+    url: "https://stpeterising.com/"
+  },
+  {
+    title: "Prominence Office Park",
+    address: "8935 Prominence Pkwy, Jacksonville, FL",
+    city: "Jacksonville",
+    region: "Jacksonville",
+    icon: "🏢",
+    desc: "Dream Finders Homes purchased 15 parcels with 7 office buildings (built 1988–1998) for $22M. Demolition permit issued for 96,512 sq ft Building 300. Final approvals for up to 1,435 multifamily units on 71.76 acres.",
+    developer: "Dream Finders Homes",
+    investment: "$22M purchase",
+    date: "Mar 2025",
+    status: "Demolition",
+    use: ["Residential"],
+    source: "Jax Daily Record",
+    url: "https://www.jaxdailyrecord.com/news/2025/mar/19/dream-finders-homes-starts-toward-demolition-in-prominence-office-park/"
+  },
+  {
+    title: "JEA Headquarters Campus",
+    address: "Downtown Jacksonville, FL",
+    city: "Jacksonville",
+    region: "Jacksonville",
+    icon: "⚡",
+    desc: "2.47-acre JEA utility campus sold to Live Oak Contracting group for $1M. Redevelopment plan includes ~180 apartments, restaurants, cafés, and a modernized customer service center. Existing utility buildings to be cleared or repurposed.",
+    developer: "Live Oak Contracting / Jewel at 21 West LLC",
+    investment: "$1M purchase",
+    date: "2025",
+    status: "Approved",
+    use: ["Residential", "Mixed-Use"],
+    source: "First Coast News",
+    url: "https://www.firstcoastnews.com/article/news/local/jea-approves-sale-of-historic-downtown-jacksonville-campus-for-1-million-eyes-redevelopment/77-9d80e87e-76f5-4e87-a945-fee7e930d026"
+  },
+  {
+    title: "Former Allstate Campus — The Pondry",
+    address: "Jacksonville, FL",
+    city: "Jacksonville",
+    region: "Jacksonville",
+    icon: "🏗️",
+    desc: "Trevato Development Group purchased the former Allstate campus from the insurer for $20M in May 2024. Rezoning approved October 2025 for The Pondry: retail, up to 200-key hotel, townhomes, and row houses (max 180 units).",
+    developer: "Trevato Development Group",
+    investment: "$20M purchase",
+    date: "Oct 2025",
+    status: "Approved",
+    use: ["Hotel", "Residential", "Mixed-Use"],
+    source: "Jax Daily Record",
+    url: "https://www.jaxdailyrecord.com/news/2025/oct/28/jacksonville-city-council-oks-rezoning-for-the-pondry-mixed-use-redevelopment/"
+  },
+
+  // ── MALLS ──────────────────────────────────────────────────────────────
+  {
+    title: "Sarasota Square Mall",
+    address: "8201 S Tamiami Trail, Sarasota, FL",
+    city: "Sarasota",
+    region: "Sarasota",
+    icon: "🏬",
+    desc: "Illinois-based Torburn Partners spent $50M+ acquiring the 96-acre former Sarasota Square Mall and is spending $1M to raze most of it. Surviving: Costco, JCPenney shell, former AMC theater. Replacing it: up to 1,200 apartments, 690,000+ sq ft commercial/office, Whole Foods, Homesense, and a central event lawn.",
+    developer: "Torburn Partners",
+    investment: "$50M+ acquisition",
+    date: "Feb 2025",
+    status: "Demolition",
+    use: ["Mall", "Mixed-Use", "Residential"],
+    source: "Business Observer FL",
+    url: "https://www.businessobserverfl.com/news/2025/feb/18/sarasota-square-mall-demolition/"
+  },
+  {
+    title: "Seminole Towne Center",
+    address: "200 Towne Center Cir, Sanford, FL",
+    city: "Sanford",
+    region: "Orlando",
+    icon: "🏬",
+    desc: "Atlanta-based Ardent Companies purchased 76 acres for $17.5M. Mall closed January 2025. Phase 1 demo clears interior for a new Costco (156k sq ft, opening 2027), 300-unit apartments, hotels, and retail. Estimated $500M value at full buildout.",
+    developer: "The Ardent Companies",
+    investment: "$17.5M purchase / $500M projected",
+    date: "Mar 2025",
+    status: "Approved",
+    use: ["Mall", "Mixed-Use", "Residential", "Hotel"],
+    source: "Click Orlando",
+    url: "https://www.clickorlando.com/news/local/2025/10/24/seminole-towne-center-set-for-historic-redevelopment-with-costco-apartment-complex/"
+  },
+  {
+    title: "Indian River Mall",
+    address: "6200 20th St, Vero Beach, FL",
+    city: "Vero Beach",
+    region: "Space Coast",
+    icon: "🏬",
+    desc: "DTS Properties purchased the mall and anchor parcels (former Macy's and Sears) for ~$25.6M total. Plans call for demolishing the east half and replacing it with a 250,000 sq ft hybrid open-air retail center, Sprouts Farmers Market, a hotel, and apartments. Completion projected late 2027.",
+    developer: "DTS Properties",
+    investment: "$25.6M total acquisition",
+    date: "May 2024",
+    status: "Approved",
+    use: ["Mall", "Mixed-Use", "Hotel", "Residential"],
+    source: "Construction Owners / WPTV",
+    url: "https://www.constructionowners.com/news/indian-river-mall-set-for-major-redevelopment"
+  },
+  {
+    title: "Southland Mall → Southplace City Center",
+    address: "20505 S Dixie Hwy, Cutler Bay, FL",
+    city: "Cutler Bay",
+    region: "Miami-Dade",
+    icon: "🏬",
+    desc: "80-acre former Southland Mall transforming into a $1.5B, 7-year Southplace City Center buildout. Phase 1 (groundbroken Feb 2025): 350-unit apartment building with Presidente Supermarkets. Full vision: 5,000+ residential units, 500k sq ft retail/dining/entertainment, 150-room hotel, and parks.",
+    developer: "American Landmark / BH Group / Electra America",
+    investment: "$1.5B total / $125M pre-dev loan",
+    date: "Feb 2025",
+    status: "Under Construction",
+    use: ["Mall", "Mixed-Use", "Residential", "Hotel"],
+    source: "Bisnow",
+    url: "https://www.bisnow.com/south-florida/news/neighborhood/long-awaited-development-at-cutler-bays-southland-mall-begins-128298"
+  },
+  {
+    title: "Fort Lauderdale Galleria Mall",
+    address: "2414 E Sunrise Blvd, Fort Lauderdale, FL",
+    city: "Fort Lauderdale",
+    region: "Broward",
+    icon: "🏬",
+    desc: "GFO Investments + InSite Group acquired the 31-acre Galleria Mall for $73M. Redevelopment proposes demolishing the mall for up to 9 towers of 30 stories: 1,181 market-rate + 800 workforce housing units (3,100+ total), retail, and a hotel under Florida's Live Local Act. Construction could begin 2026.",
+    developer: "GFO Investments / InSite Group / Russell Galbut",
+    investment: "$73M acquisition",
+    date: "Sep 2025",
+    status: "Proposed",
+    use: ["Mall", "Mixed-Use", "Residential", "Hotel"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/09/joint-venture-acquires-fort-lauderdales-galleria-mall-for-redevelopment.html"
+  },
+  {
+    title: "WestShore Plaza",
+    address: "250 WestShore Plaza, Tampa, FL",
+    city: "Tampa",
+    region: "Tampa Bay",
+    icon: "🏬",
+    desc: "Tampa City Council unanimously approved demolition of the 52-acre WestShore Plaza to build ~1M sq ft retail/dining, 1,700 residential units, office, hotel, medical center, and a HART bus transfer station. Owner Washington Prime Group has the site listed for sale; no construction timeline set yet.",
+    developer: "Washington Prime Group (seller); buyer TBD",
+    investment: "Listed for sale",
+    date: "Apr 2024",
+    status: "Approved",
+    use: ["Mall", "Mixed-Use", "Residential", "Hotel"],
+    source: "Tampa Bay Times",
+    url: "https://www.tampabay.com/news/real-estate/2024/04/24/westshore-plaza-redevelopment-is-approved-mall-be-demolished/"
+  },
+  {
+    title: "Sears Town Mall → Titusville Resort",
+    address: "3550 S Washington Ave, Titusville, FL",
+    city: "Titusville",
+    region: "Space Coast",
+    icon: "🏬",
+    desc: "Vacant 22-acre Sears Town Mall site redeveloped into a $240M mixed-use destination. Phase 1: demolish abandoned Sears wing. Full buildout: 153-room Cambria hotel with rooftop bar, 240-unit apartments, 75-unit senior living, and two restaurants. County approved $2.4M incentive package.",
+    developer: "Titusville Resort & Destination LLC",
+    investment: "$240M total",
+    date: "May 2025",
+    status: "Demolition",
+    use: ["Mall", "Mixed-Use", "Hotel", "Residential"],
+    source: "Space Coast Daily",
+    url: "https://spacecoastdaily.com/2025/05/vacant-sears-town-mall-site-in-titusville-to-be-revamped-into-240-millon-mixed-use-destination/"
+  },
+  {
+    title: "Westland Mall — Former Sears Site",
+    address: "1675 W 49th St, Hialeah, FL",
+    city: "Hialeah",
+    region: "Miami-Dade",
+    icon: "🏬",
+    desc: "Codina Partners acquired the 15-acre former Sears anchor site at Westland Mall for ~$16.5M. Approved plans for Westland Plaza: 815 apartments in two 8-story buildings, 15 townhomes, 32,624 sq ft commercial, two parking garages, and a 1.5-acre public plaza. Construction expected 2025.",
+    developer: "Codina Partners",
+    investment: "~$16.5M acquisition",
+    date: "Apr 2024",
+    status: "Approved",
+    use: ["Mall", "Residential", "Mixed-Use"],
+    source: "Codina Partners / Bisnow",
+    url: "https://www.codina.com/news/codina-partners-acquires-former-sears-site-at-westland-mall-in-hialeah/"
+  },
+  {
+    title: "Broward Mall — Former Sears Site",
+    address: "8000 W Broward Blvd, Plantation, FL",
+    city: "Plantation",
+    region: "Broward",
+    icon: "🏬",
+    desc: "Midtown Group (developer of Midtown Miami) paid $28M for the shuttered Sears store and 17.8-acre parcel at Broward Mall. Sears closed 2018; building partially demolished. Mixed-use redevelopment anticipated; city expects plans by end of 2025 and council decision 2026.",
+    developer: "Midtown Group / Jon Samuel",
+    investment: "$28M purchase",
+    date: "Dec 2024",
+    status: "Proposed",
+    use: ["Mall", "Mixed-Use"],
+    source: "The Real Deal",
+    url: "https://therealdeal.com/miami/2024/12/13/jon-samuel-pays-28m-for-broward-mall-closed-sears-store/"
+  },
+  {
+    title: "Sunset Place Mall",
+    address: "5701 Sunset Dr, South Miami, FL",
+    city: "South Miami",
+    region: "Miami-Dade",
+    icon: "🏬",
+    desc: "Major mixed-use redevelopment of the Sunset Place mall with nine towers. Project includes 1,513 residential units, 287 hotel keys, and extensive retail. Existing mall structures will be fully demolished for the ground-up project.",
+    developer: "Undisclosed",
+    investment: "TBD",
+    date: "Sep 2024",
+    status: "Proposed",
+    use: ["Mall", "Residential", "Hotel", "Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2024/09/plans-filed-for-major-redevelopment-of-sunset-place-in-south-miami-with-nine-towers-and-mixed-use-components.html"
+  },
+
+  // ── INDUSTRIAL ─────────────────────────────────────────────────────────
+  {
+    title: "Bridge Point Doral 826 — Former Office Park",
+    address: "7775 NW 48th St, Doral, FL",
+    city: "Doral",
+    region: "Miami-Dade",
+    icon: "🏭",
+    desc: "Bridge Industrial purchased a 16-acre suburban office park (8 buildings from 1972, 202,680 sq ft) for $45.5M. All demolished to build two LEED Class-A warehouses totaling 268,702 sq ft. $56.7M construction loan from Associated Bank. Delivery Q1 2027.",
+    developer: "Bridge Industrial",
+    investment: "$45.5M purchase / $56.7M construction loan",
+    date: "2024–2025",
+    status: "Under Construction",
+    use: ["Industrial"],
+    source: "REBusinessOnline",
+    url: "https://rebusinessonline.com/bridge-industrial-to-redevelop-south-florida-office-park-into-268702-sf-industrial-complex/"
+  },
+  {
+    title: "Bridge Point Flagler Station — Former Ryder HQ",
+    address: "11690 NW 105th St, Miami, FL",
+    city: "Miami",
+    region: "Miami-Dade",
+    icon: "🏭",
+    desc: "Bridge Industrial purchased Ryder Systems' 248,989 sq ft HQ on 16.8 acres for $42.1M. Demolished the office campus in 2024 to develop two LEED Class-A industrial buildings totaling 326,448 sq ft. $53M construction loan. Delivered Q3 2025.",
+    developer: "Bridge Industrial",
+    investment: "$42.1M purchase / $53M construction loan",
+    date: "2024",
+    status: "Under Construction",
+    use: ["Industrial"],
+    source: "CRE Sources / Commercial Observer",
+    url: "https://cre-sources.com/bridge-industrial-begins-major-redevelopment-of-ryder-office-hq-into-330000-sf-logistics-hub/"
+  },
+  {
+    title: "Creation Tampa — Office-to-Industrial",
+    address: "5301 W Idlewild Ave, Tampa, FL",
+    city: "Tampa",
+    region: "Tampa Bay",
+    icon: "🏭",
+    desc: "Creation + Clarion Partners purchased a 20-acre site less than 1 mile from Tampa International Airport containing two office buildings (176,000 sq ft) for $30M. Both buildings to be demolished for a $75M industrial logistics complex with 300,000+ sq ft across three new buildings.",
+    developer: "Creation / Clarion Partners",
+    investment: "$30M purchase / $75M redevelopment",
+    date: "Jun 2025",
+    status: "Proposed",
+    use: ["Industrial"],
+    source: "Tampa Bay Business & Wealth",
+    url: "https://tbbwmag.com/2025/06/24/creation-enters-florida-market-tampa-projects/"
+  },
+  {
+    title: "Festival Flea Market Site",
+    address: "2900 W Sample Rd, Pompano Beach, FL",
+    city: "Pompano Beach",
+    region: "Broward",
+    icon: "🏭",
+    desc: "25-acre site home to the long-running Festival Flea Market purchased for $66M. Demolition of market structures planned for end of 2025. Replacement: Festival Logistics Park industrial complex, targeting late 2026 completion.",
+    developer: "Undisclosed",
+    investment: "$66M purchase",
+    date: "Oct 2025",
+    status: "Demolition",
+    use: ["Industrial"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/10/industrial-park-intended-to-replace-festival-flea-market-at-2900-w-sample-road-pompano-beach-florida.html"
+  },
+
+  // ── OFFICE BUILDINGS ───────────────────────────────────────────────────
+  {
+    title: "Santander Tower — 1401 Brickell",
+    address: "1401 Brickell Ave, Miami, FL",
+    city: "Miami",
+    region: "Miami-Dade",
+    icon: "🏢",
+    desc: "Banco Santander demolishing its own 14-story, 236,877 sq ft office building to build Santander Tower: a 41-story, 765-foot, 1.6M sq ft Class-A office and retail skyscraper. Demolition progressing through 2025; master building permit accepted Nov 2024.",
+    developer: "Banco Santander",
+    investment: "Est. hundreds of millions",
+    date: "Apr 2025",
+    status: "Demolition",
+    use: ["Office", "Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/04/demolition-progresses-at-1401-brickell-avenue-future-site-of-41-story-santander-tower-in-miamis-financial-district.html"
+  },
+  {
+    title: "One Bayfront Plaza Supertall",
+    address: "100 SE 2nd St, Miami, FL",
+    city: "Miami",
+    region: "Miami-Dade",
+    icon: "🏗️",
+    desc: "Florida East Coast Realty demolishing the 19-story former One Bayfront Plaza office tower (built 1959) to build a 93-story, 1,049-foot supertall: 3M+ sq ft with Class-A office, 210-room hotel, 1,361 condos, and retail. Demolition entered final phase early 2026.",
+    developer: "Florida East Coast Realty (FECR)",
+    investment: "Multi-billion",
+    date: "Mar 2026",
+    status: "Demolition",
+    use: ["Office", "Residential", "Hotel", "Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2026/03/one-bayfront-plaza-site-nears-clearance-as-demolition-enters-final-phase-in-downtown-miami.html"
+  },
+  {
+    title: "601 N Ashley Drive Tower",
+    address: "601 N Ashley Dr, Tampa, FL",
+    city: "Tampa",
+    region: "Tampa Bay",
+    icon: "🏗️",
+    desc: "Stock Development purchased the 0.97-acre site with a 61,260 sq ft office building (former GTE Tower) for $40M. D.H. Griffin Wrecking Co. demolished the building. Planned: 540-foot, 48-story tower with ~600 residential units, 68,000 sq ft office, and 12,000 sq ft retail. FAA permits reissued Jan 2026.",
+    developer: "Stock Development",
+    investment: "$40M purchase",
+    date: "Jan 2026",
+    status: "Demolition",
+    use: ["Office", "Residential", "Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2026/01/faa-permits-reissued-for-540-foot-tower-planned-at-601-n-ashley-drive-in-downtown-tampa.html"
+  },
+  {
+    title: "490 First Ave S — Tampa Bay Times Bldg",
+    address: "490 First Ave S, St. Petersburg, FL",
+    city: "St. Petersburg",
+    region: "Tampa Bay",
+    icon: "🏢",
+    desc: "Hurricane Milton (Oct 2024) caused a crane from the adjacent 400 Central condo tower to collapse into this 240,000 sq ft office complex. Owner Lincoln Property Co. announced intent to demolish rather than repair. Developer John Catsimatidis (Red Apple Group) has expressed acquisition interest for a new tower.",
+    developer: "Lincoln Property Co. (owner) / Red Apple Group (potential)",
+    investment: "TBD",
+    date: "May 2025",
+    status: "Proposed",
+    use: ["Office", "Mixed-Use"],
+    source: "The Real Deal",
+    url: "https://therealdeal.com/national/tampa/2025/05/12/owners-of-crane-hit-st-petersburg-tower-seek-demolition/"
+  },
+  {
+    title: "Ringling & Osprey — Downtown Sarasota",
+    address: "1776 Ringling Blvd & 222 S Osprey Ave, Sarasota, FL",
+    city: "Sarasota",
+    region: "Sarasota",
+    icon: "🏢",
+    desc: "PFI 721 Development proposes demolishing a multi-story office building at 1776 Ringling Blvd and adjacent multifamily building at 222 S. Osprey Ave (0.64 acres) for a 10-story, 50-unit luxury condo tower with ground-floor retail. Office purchased for $1.75M in 2022.",
+    developer: "PFI 721 Development LLC",
+    investment: "$1.75M office acquisition",
+    date: "Jun 2025",
+    status: "Proposed",
+    use: ["Office", "Residential"],
+    source: "Your Observer",
+    url: "https://www.yourobserver.com/news/2025/jun/14/development-planned-ringling-boulevard/"
+  },
+
+  // ── HOTELS ─────────────────────────────────────────────────────────────
+  {
+    title: "Mandarin Oriental Miami — Implosion",
+    address: "500 Brickell Key Dr, Miami, FL",
+    city: "Miami",
+    region: "Miami-Dade",
+    icon: "💥",
+    desc: "Swire Properties imploded the 23-story, 326-room Mandarin Oriental on April 12, 2026 (largest Miami controlled implosion in a decade). Replacing it: two luxury Kohn Pedersen Fox towers — a 66-story south tower (228 residences) and 34-story north tower (70 residences + 121 hotel rooms). $1.3B in residential sales recorded.",
+    developer: "Swire Properties",
+    investment: "$1B+ development / $1.3B in sales",
+    date: "Apr 2026",
+    status: "Demolition",
+    use: ["Hotel", "Residential"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2026/04/controlled-implosion-clears-brickell-key-site-for-the-residences-at-mandarin-oriental-miami.html"
+  },
+  {
+    title: "Thunderbird Beach Resort",
+    address: "10700 Gulf Blvd, Treasure Island, FL",
+    city: "Treasure Island",
+    region: "Tampa Bay",
+    icon: "🏨",
+    desc: "Thunderbird TI Holdings purchased the iconic 106-room beachfront resort for $25.5M in 2021. Back-to-back 2024 hurricane damage (80%+) prompted demolition plans for all two- and three-story buildings. Rebuild: 4-story, 106-room hotel with U-shaped layout and 310 ft of beachfront. Demolition cost ~$500K.",
+    developer: "Thunderbird TI Holdings (Avi & Gilad Ovaknin)",
+    investment: "$25.5M purchase / $500K demo",
+    date: "Apr 2025",
+    status: "Approved",
+    use: ["Hotel"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/04/thunderbird-beach-resort-slated-for-redevelopment-at-10700-gulf-boulevard-treasure-island-florida.html"
+  },
+  {
+    title: "Best Western — Continuum Waterfront District",
+    address: "1819 79th St Cswy, North Bay Village, FL",
+    city: "North Bay Village",
+    region: "Miami-Dade",
+    icon: "🏨",
+    desc: "Continuum Company paid $75M for a 3.6-acre waterfront assemblage including a 198-room Best Western hotel and adjacent Shuckers waterfront bar. Hotel operates until ~2026 before demolition. Approved redevelopment: Continuum Waterfront Club & Residences — up to 547 luxury condos, private club, gym, restaurants, and marina.",
+    developer: "Continuum Company (Ian Bruce Eichner)",
+    investment: "$75M acquisition",
+    date: "Jun 2024",
+    status: "Approved",
+    use: ["Hotel", "Residential"],
+    source: "Bisnow",
+    url: "https://www.bisnow.com/south-florida/news/capital-markets/continuum-co-pays-75m-for-waterfront-restaurant-and-best-western-124786"
+  },
+  {
+    title: "Raleigh / South Seas / Richmond Hotels",
+    address: "1751–1775 Collins Ave, Miami Beach, FL",
+    city: "Miami Beach",
+    region: "Miami-Dade",
+    icon: "🏨",
+    desc: "Nahla Capital acquired three adjacent 1940s-era Collins Avenue hotels — Raleigh, South Seas, and Richmond — on 3 acres from Michael Shvo for $270M. Relaunched $1B+ stalled redevelopment: restore historic Raleigh and build a Rosewood-branded luxury condo tower. $250M in financing secured.",
+    developer: "Nahla Capital (took over from Michael Shvo)",
+    investment: "$270M acquisition / $250M financing",
+    date: "Oct 2025",
+    status: "Proposed",
+    use: ["Hotel", "Residential"],
+    source: "The Real Deal",
+    url: "https://therealdeal.com/miami/2025/10/17/shvo-loses-raleigh-miami-beach-in-270m-sale-to-nahla/"
+  },
+  {
+    title: "Miramar Beach Resort Expansion",
+    address: "4200 Gulf Blvd, St. Pete Beach, FL",
+    city: "St. Pete Beach",
+    region: "Tampa Bay",
+    icon: "🏨",
+    desc: "Owners of the 71-year-old Miramar Beach Resort filed to demolish 10 existing units and two pools to build a new 8-story, 76-foot tower at the rear of the property with 30 hotel rooms and a rooftop restaurant. Approved by St. Pete Beach planning board Nov 2024.",
+    developer: "Miramar Beach Resort owners",
+    investment: "TBD",
+    date: "Nov 2024",
+    status: "Approved",
+    use: ["Hotel"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2024/11/expansion-of-the-miramar-beach-resort-approved-for-4200-gulf-boulevard-st-pete-beach-fl.html"
+  },
+  {
+    title: "Historic Campbell Hotel",
+    address: "Daytona Beach, FL",
+    city: "Daytona Beach",
+    region: "Daytona",
+    icon: "🏨",
+    desc: "City of Daytona Beach purchased the fire-damaged historic Campbell Hotel for $300,000. City plans to demolish and rebuild with ground-floor retail, upper-floor residential, and potential rooftop entertainment. Community opposition citing historic significance.",
+    developer: "City of Daytona Beach",
+    investment: "$300K acquisition",
+    date: "Sep 2025",
+    status: "Proposed",
+    use: ["Hotel", "Mixed-Use"],
+    source: "Click Orlando",
+    url: "https://www.clickorlando.com/news/local/2025/09/05/historic-daytona-beach-hotel-faces-demolition-community-fights-to-save-landmark/"
+  },
+
+  // ── SARASOTA SPECIFIC ──────────────────────────────────────────────────
+  {
+    title: "Zenith Building → Waldorf Astoria Residences",
+    address: "1390 Main St, Sarasota, FL",
+    city: "Sarasota",
+    region: "Sarasota",
+    icon: "🏗️",
+    desc: "Jebcore Companies purchased the 12-story Zenith office tower for $17.54M (Nov 2025) and adjacent 2-story office at 40 S. Pineapple Ave for $4.5M. Both buildings plus adjacent parking structure to be demolished starting June 2026 for the Waldorf Astoria Residences Sarasota: 18-story tower, ~86 luxury units. Partners: WMG Development, Hilton.",
+    developer: "Jebcore / WMG Development / Hilton",
+    investment: "$17.54M + $4.5M acquisition",
+    date: "Nov 2025",
+    status: "Approved",
+    use: ["Office", "Residential"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/11/18-story-waldorf-astoria-residential-tower-announced-in-sarasota.html"
+  },
+  {
+    title: "Mira Mar Plaza — Twin Tower Redevelopment",
+    address: "S Palm Ave, Sarasota, FL",
+    city: "Sarasota",
+    region: "Sarasota",
+    icon: "🏗️",
+    desc: "Seaward Development received final zoning approval for the 1.2-acre Mira Mar site. Rather than demolish the century-old historic Mira Mar building, the plan preserves and restores it while adding two 18-story towers with 70 luxury condos (starting $3M+) and ground-floor retail behind it. Tower groundbreaking Q2 2026.",
+    developer: "Seaward Development",
+    investment: "TBD",
+    date: "Jul 2025",
+    status: "Approved",
+    use: ["Residential", "Mixed-Use"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/07/final-zoning-approved-for-mira-mar-redevelopment-in-sarasota.html"
+  },
+  {
+    title: "Walgreens → 7-Eleven (N Tamiami Trail)",
+    address: "3535 N Tamiami Trail, Sarasota, FL",
+    city: "Sarasota",
+    region: "Sarasota",
+    icon: "🏪",
+    desc: "ERD-Sarasota LLC (Encore Real Estate Development) purchased a Walgreens for $2.65M in March 2025 and plans to demolish it for a new 7-Eleven with fuel station. Part of a broader Sarasota DRC June 2025 agenda with four total demolitions proposed.",
+    developer: "Encore Real Estate Development",
+    investment: "$2.65M purchase",
+    date: "Jun 2025",
+    status: "Proposed",
+    use: ["Retail"],
+    source: "Business Observer FL",
+    url: "https://www.businessobserverfl.com/news/2025/jun/02/4-demolitions-proposed-sarasota/"
+  },
+
+  // ── BIG BOX / RETAIL ───────────────────────────────────────────────────
+  {
+    title: "Former Kmart/Big Lots → Edon Park",
+    address: "2211 W Vine St, Kissimmee, FL",
+    city: "Kissimmee",
+    region: "Orlando",
+    icon: "🏪",
+    desc: "Kissimmee CRA purchased the ~22-acre former Kmart and Big Lots site for ~$14M, then selected CapStrata + Hedrick Brothers for a $272M redevelopment: Edon Park — 630 mixed-income apartments, ~80,000 sq ft retail/office/dining, event lawn, and indoor sportsplex. Demolition began March 2026.",
+    developer: "Vine Street Redevelopment LLC (CapStrata + Hedrick Brothers)",
+    investment: "$14M land / $272M total",
+    date: "Mar 2026",
+    status: "Demolition",
+    use: ["Retail", "Residential", "Mixed-Use"],
+    source: "Hoodline / GrowthSpotter",
+    url: "https://hoodline.com/2026/03/kissimmee-wrecking-ghost-kmart-for-630-new-apartments-and-sportsplex/"
+  },
+
+  // ── MEGA-PROJECTS ──────────────────────────────────────────────────────
+  {
+    title: "Miami MetroCenter — Government Center",
+    address: "Government Center District, Miami, FL",
+    city: "Miami",
+    region: "Miami-Dade",
+    icon: "🌆",
+    desc: "Miami-Dade County RFP for 17 contiguous acres of county-owned land. Sole proposal by Related Urban + 13th Floor + Merrimac Ventures: a ~$10B development with 6,000–8,500 residential units, cultural complex, new county commission chamber, transit depot, park, hotel, and office towers. Timeline: 10–15 years.",
+    developer: "Related Urban / 13th Floor Investments / Merrimac Ventures",
+    investment: "~$10B",
+    date: "Jul 2025",
+    status: "Proposed",
+    use: ["Mixed-Use", "Residential", "Hotel", "Office"],
+    source: "Florida YIMBY",
+    url: "https://floridayimby.com/2025/07/joint-venture-submits-sole-proposal-for-10-billion-metrocenter-redevelopment-plan.html"
+  }
+];
+
+const statusTagClass = {
+  "Demolition": "tag-demo",
+  "Under Construction": "tag-active",
+  "Approved": "tag-approved",
+  "Proposed": "tag-pending"
+};
+
+const useTagClass = {
+  "Mixed-Use": "tag-mixed",
+  "Residential": "tag-resi",
+  "Hotel": "tag-hotel",
+  "Industrial": "tag-industrial",
+  "Mall": "tag-mall",
+  "Office": "tag-office",
+  "Retail": "tag-retail"
+};
+
+// ── State ──────────────────────────────────────────────────────────────────
+let activeRegion = "all";
+let activeStatus = null;
+let activeUse = null;
+let searchTerm = "";
+let activeTab = "active"; // "active" | "reviewed"
+
+const STORAGE_KEY = "fl_demo_reviewed";
+
+function loadReviewed() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return new Set(raw ? JSON.parse(raw) : []);
+  } catch(e) {
+    console.warn("Could not load reviewed state:", e);
+    return new Set();
+  }
+}
+
+let reviewed = loadReviewed();
+
+function saveReviewed() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...reviewed]));
+  } catch(e) {
+    console.warn("Could not save reviewed state:", e);
+  }
+}
+
+// ── Toast ──────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+}
+
+// ── Export / Import ────────────────────────────────────────────────────────
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const data = {
+    exported: new Date().toISOString(),
+    reviewed: [...reviewed]
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "fl_leads_reviewed.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast(`✅ Exported ${reviewed.size} reviewed project${reviewed.size !== 1 ? "s" : ""}`);
+});
+
+document.getElementById("importBtn").addEventListener("click", () => {
+  document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    try {
+      const data = JSON.parse(evt.target.result);
+      const list = Array.isArray(data) ? data : (data.reviewed || []);
+      reviewed = new Set(list);
+      saveReviewed();
+      renderCards();
+      showToast(`✅ Restored ${reviewed.size} reviewed project${reviewed.size !== 1 ? "s" : ""}`);
+    } catch(err) {
+      showToast("❌ Could not read that file — invalid format");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+// ── Card builder ───────────────────────────────────────────────────────────
+function buildCard(p, isReviewed) {
+  const useTags = p.use.map(u => `<span class="tag ${useTagClass[u] || 'tag-mixed'}">${u}</span>`).join("");
+  const statusTag = `<span class="tag ${statusTagClass[p.status] || 'tag-pending'}">${p.status}</span>`;
+  const checkedAttr = isReviewed ? "checked" : "";
+  const reviewedClass = isReviewed ? "reviewed-card" : "";
+  const labelClass = isReviewed ? "check-label is-reviewed" : "check-label";
+  const labelText = isReviewed ? "Reviewed" : "Mark as reviewed";
+
+  return `
+    <div class="card ${reviewedClass}" data-title="${p.title.replace(/"/g, '&quot;')}">
+      <div class="card-header">
+        <div class="city-icon">${p.icon}</div>
+        <div class="card-title-block">
+          <div class="card-title">${p.title}</div>
+          <div class="card-address">${p.address}</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-desc">${p.desc}</div>
+        <div class="meta-row">
+          <span class="meta-item">👷 <strong>${p.developer}</strong></span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-item">💰 ${p.investment}</span>
+        </div>
+        <div class="tags">
+          ${statusTag}
+          ${useTags}
+        </div>
+      </div>
+      <div class="card-footer">
+        <a class="source-link" href="${p.url}" target="_blank" rel="noopener">
+          ↗ ${p.source}
+        </a>
+        <span class="date-chip">${p.date}</span>
+      </div>
+      <div class="card-check-row">
+        <label class="${labelClass}">
+          <input type="checkbox" data-project="${p.title.replace(/"/g, '&quot;')}" ${checkedAttr} />
+          ${labelText}
+        </label>
+      </div>
+    </div>
+  `;
+}
+
+// ── Tab pill counts ────────────────────────────────────────────────────────
+function updateTabCounts() {
+  const activeCount = projects.filter(p => !reviewed.has(p.title)).length;
+  const reviewedCount = reviewed.size;
+  document.getElementById("activeTabCount").textContent = activeCount;
+  document.getElementById("reviewedTabCount").textContent = reviewedCount;
+}
+
+// ── Render ─────────────────────────────────────────────────────────────────
+function renderCards() {
+  const grid = document.getElementById("projectGrid");
+  const controls = document.getElementById("filterControls");
+
+  if (activeTab === "reviewed") {
+    controls.style.display = "none";
+    const reviewedProjects = projects.filter(p => reviewed.has(p.title));
+    document.getElementById("countBadge").textContent = `${reviewedProjects.length} Reviewed`;
+
+    if (!reviewedProjects.length) {
+      grid.innerHTML = `
+        <div class="empty-reviewed">
+          <div class="empty-icon">✅</div>
+          <strong>No reviewed projects yet</strong>
+          <p>Check the box on any lead to move it here for reference.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = reviewedProjects.map(p => buildCard(p, true)).join("");
+  } else {
+    controls.style.display = "";
+    const filtered = projects.filter(p => {
+      if (reviewed.has(p.title)) return false;
+      const matchRegion = activeRegion === "all" || p.region === activeRegion;
+      const matchStatus = !activeStatus || p.status === activeStatus;
+      const matchUse = !activeUse || p.use.includes(activeUse);
+      const q = searchTerm.toLowerCase();
+      const matchSearch = !q || [p.title, p.address, p.city, p.developer, p.desc].some(f => f.toLowerCase().includes(q));
+      return matchRegion && matchStatus && matchUse && matchSearch;
+    });
+
+    document.getElementById("countBadge").textContent = `${filtered.length} Project${filtered.length !== 1 ? "s" : ""}`;
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="no-results">No projects match your filters.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => buildCard(p, false)).join("");
+  }
+
+  updateTabCounts();
+  attachCheckboxListeners();
+}
+
+// ── Checkbox delegation ────────────────────────────────────────────────────
+function attachCheckboxListeners() {
+  document.querySelectorAll(".card-check-row input[type='checkbox']").forEach(cb => {
+    cb.addEventListener("change", e => {
+      const title = e.target.dataset.project;
+      if (e.target.checked) {
+        reviewed.add(title);
+      } else {
+        reviewed.delete(title);
+      }
+      saveReviewed();
+      // Small delay so user sees the checkbox tick before the card moves
+      setTimeout(renderCards, 280);
+    });
+  });
+}
+
+// ── Filter buttons ─────────────────────────────────────────────────────────
+document.querySelectorAll(".filter-btn[data-filter='region']").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn[data-filter='region']").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeRegion = btn.dataset.value;
+    renderCards();
+  });
+});
+
+document.querySelectorAll(".filter-btn[data-filter='status']").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const isActive = btn.classList.contains("active");
+    document.querySelectorAll(".filter-btn[data-filter='status']").forEach(b => b.classList.remove("active"));
+    if (!isActive) { btn.classList.add("active"); activeStatus = btn.dataset.value; }
+    else { activeStatus = null; }
+    renderCards();
+  });
+});
+
+document.querySelectorAll(".filter-btn[data-filter='use']").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const isActive = btn.classList.contains("active");
+    document.querySelectorAll(".filter-btn[data-filter='use']").forEach(b => b.classList.remove("active"));
+    if (!isActive) { btn.classList.add("active"); activeUse = btn.dataset.value; }
+    else { activeUse = null; }
+    renderCards();
+  });
+});
+
+// ── Tabs ───────────────────────────────────────────────────────────────────
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeTab = btn.dataset.tab;
+    renderCards();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchTerm = e.target.value;
+  renderCards();
+});
+
+// ── Init ───────────────────────────────────────────────────────────────────
+updateTabCounts();
+renderCards();
+</script>
+</body>
+</html>
